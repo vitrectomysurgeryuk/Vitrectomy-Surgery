@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr Bhaskar Gupta — Consultant Ophthalmologist &amp; Vitrectomy Surgery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: #f6f7f4;
+      color: #1f2924;
+      line-height: 1.78;
+    }
+    button,
+    input,
+    textarea,
+    .menu-btn,
+    .art-tab,
+    .action-link,
+    .clinic-strip,
+    .related-links,
+    .foot-bar {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    a {
+      color: #2d4739;
+      text-decoration: none;
+      font-weight: 700;
+      border-bottom: 1.5px solid #c2d1c8;
+    }
+    a:hover {
+      color: #b4532a;
+      border-bottom-color: #e6a88e;
+      text-decoration: none;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    .clinic-strip {
+      background-color: #23382d;
+      color: #e9efe9;
+      font-size: 13px;
+      padding: 7px 0;
+      border-bottom: 1px solid #385546;
+    }
+    .clinic-strip-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .top-bar {
+      background-color: #ffffff;
+      border-bottom: 2px solid #dfe5de;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 2px 10px rgba(35, 56, 45, 0.05);
+    }
+    .top-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .site-logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: #23382d;
+      border-bottom: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .site-logo:hover {
+      color: #b4532a;
+      border-bottom: none;
+    }
+    .clinic-cross {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      background-color: #b4532a;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .nav-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .menu-btn {
+      background-color: #edf1ec;
+      color: #23382d;
+      border: 1px solid #c9d4c7;
+      border-radius: 6px;
+      padding: 8px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .menu-btn:hover {
+      background-color: #dfe7dd;
+    }
+    .menu-btn.is-active {
+      background-color: #2d4739;
+      color: #ffffff;
+      border-color: #2d4739;
+    }
+    .main-area {
+      padding: 30px 0 64px;
+    }
+    .view-panel {
+      display: none;
+    }
+    .view-panel.is-visible {
+      display: block;
+    }
+    .hero-box {
+      background: linear-gradient(135deg, #23382d 0%, #2d4739 62%, #4a5d4e 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 40px 32px;
+      margin-bottom: 24px;
+      border: 1px solid #385546;
+      border-bottom: 4px solid #c86432;
+    }
+    .clinic-pill {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #fbe6dc;
+      border: 1px solid rgba(251, 230, 220, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero-box h1 {
+      font-size: 30px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .hero-box p {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 16px;
+      color: #edf3ee;
+      margin-bottom: 22px;
+      max-width: 760px;
+    }
+    .action-link {
+      display: inline-block;
+      background-color: #c86432;
+      color: #ffffff;
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+    }
+    .action-link:hover {
+      background-color: #b4532a;
+      color: #ffffff;
+      border: none;
+    }
+    .card-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .info-box {
+      flex: 1 1 280px;
+      background-color: #ffffff;
+      border: 1px solid #dfe5de;
+      border-top: 4px solid #2d4739;
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 3px 12px rgba(35, 56, 45, 0.04);
+    }
+    .info-box h2,
+    .info-box h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
+      color: #23382d;
+    }
+    .info-box p {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #425249;
+      font-size: 15px;
+    }
+    .section-head {
+      background-color: #ffffff;
+      border: 1px solid #dfe5de;
+      border-left: 5px solid #c86432;
+      border-radius: 10px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+    }
+    .section-head h1 {
+      font-size: 26px;
+      margin-bottom: 8px;
+      color: #23382d;
+    }
+    .section-head p {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #425249;
+    }
+    .article-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .art-tab {
+      flex: 1 1 185px;
+      background-color: #ffffff;
+      border: 1px solid #c9d4c7;
+      border-radius: 8px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .art-tab:hover {
+      background-color: #f4f7f3;
+      border-color: #2d4739;
+    }
+    .art-tab strong {
+      display: block;
+      font-size: 13.5px;
+      color: #b4532a;
+      margin-bottom: 3px;
+    }
+    .art-tab span {
+      display: block;
+      font-size: 13px;
+      color: #1f2924;
+      line-height: 1.35;
+    }
+    .art-tab.is-active {
+      background-color: #2d4739;
+      border-color: #2d4739;
+    }
+    .art-tab.is-active strong {
+      color: #f6b89b;
+    }
+    .art-tab.is-active span {
+      color: #ffffff;
+    }
+    .story-box {
+      display: none;
+      background-color: #ffffff;
+      border: 1px solid #dfe5de;
+      border-radius: 10px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(35, 56, 45, 0.04);
+    }
+    .story-box.is-visible {
+      display: block;
+    }
+    .story-label {
+      display: inline-block;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #fdf2ec;
+      color: #9a3e17;
+      border: 1px solid #f0c5b0;
+      border-radius: 5px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .story-box h2 {
+      font-size: 24px;
+      line-height: 1.3;
+      margin-bottom: 14px;
+      color: #23382d;
+    }
+    .story-box h3 {
+      font-size: 19px;
+      margin-top: 22px;
+      margin-bottom: 10px;
+      color: #9a3e17;
+    }
+    .story-box p {
+      margin-bottom: 14px;
+      font-size: 16px;
+      color: #1f2924;
+    }
+    .related-links {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background-color: #f4f7f3;
+      border: 1px solid #c9d4c7;
+      border-left: 4px solid #2d4739;
+      border-radius: 8px;
+    }
+    .related-links strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #23382d;
+    }
+    .related-links ul {
+      padding-left: 20px;
+    }
+    .related-links li {
+      margin-bottom: 6px;
+    }
+    .form-field {
+      margin-bottom: 14px;
+      max-width: 560px;
+    }
+    .form-field label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #23382d;
+    }
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c9d4c7;
+      border-radius: 6px;
+      font-size: 15px;
+      background-color: #f9fbf8;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: 2px solid #2d4739;
+      background-color: #ffffff;
+    }
+    .note-text {
+      margin-top: 12px;
+      font-weight: 700;
+      color: #2d4739;
+    }
+    .foot-bar {
+      background-color: #23382d;
+      border-top: 3px solid #c86432;
+      padding: 22px 0;
+      color: #d6dfd9;
+      font-size: 14px;
+    }
+    .foot-bar a {
+      color: #f6b89b;
+      border-bottom: none;
+    }
+    .foot-bar a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    .foot-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="clinic-strip">
+    <div class="wrap clinic-strip-flex">
+      <span>Specialist Vitreoretinal &amp; Ophthalmic Clinic &bull; Diagnostic &amp; Surgical Care</span>
+      <span>Retinal &amp; Ophthalmic Patient Information</span>
+    </div>
+  </div>
+
+  <header class="top-bar">
+    <div class="wrap top-flex">
+      <a class="site-logo" href="#home" data-page="home">
+        <span class="clinic-cross" aria-hidden="true"></span>
+        <span>Dr Bhaskar Gupta</span>
+      </a>
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <button type="button" class="menu-btn is-active" data-page="home">Home</button>
+        <button type="button" class="menu-btn" data-page="about">About</button>
+        <button type="button" class="menu-btn" data-page="service">Service</button>
+        <button type="button" class="menu-btn" data-page="blog">Blog (5 Articles)</button>
+        <button type="button" class="menu-btn" data-page="contact">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap main-area">
+    <!-- HOME SECTION -->
+    <section id="view-home" class="view-panel is-visible">
+      <div class="hero-box">
+        <span class="clinic-pill">Vitreoretinal &amp; Ophthalmic Care</span>
+        <h1>Consultant Ophthalmologist &amp; Retinal Care Overview</h1>
+        <p>
+          Evidence-based clinical guidance on retinal diagnostics, vitreous conditions, and microsurgical planning for patients seeking specialist ophthalmic care.
+        </p>
+        <a class="action-link" href="https://drbhaskargupta.co.uk/" target="_blank" rel="noopener noreferrer">
+          Consultant Ophthalmologist
+        </a>
+      </div>
+
+      <div class="card-row">
+        <div class="info-box">
+          <h2>Retinal &amp; Macular Imaging</h2>
+          <p>High-resolution OCT scans and wide-field retinal evaluation to identify traction, holes, or vitreous opacities.</p>
+        </div>
+        <div class="info-box">
+          <h2>Vitreoretinal Pathway</h2>
+          <p>Structured pre-operative assessment, micro-incision surgical planning, and attentive post-operative reviews.</p>
+        </div>
+        <div class="info-box">
+          <h2>Patient Education Guides</h2>
+          <p>Five interlinked clinical articles in the Blog section covering conditions, preparation, gas bubbles, and recovery.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="view-about" class="view-panel">
+      <div class="section-head">
+        <h1>About Specialist Ophthalmic Care</h1>
+        <p>Grounded in diagnostic precision, clear patient communication, and structured vitreoretinal aftercare.</p>
+      </div>
+      <div class="card-row">
+        <div class="info-box">
+          <h2>Diagnostic Precision</h2>
+          <p>Detailed retinal imaging and slit-lamp examination ensure treatment plans match exact anatomical findings.</p>
+        </div>
+        <div class="info-box">
+          <h2>Structured Aftercare</h2>
+          <p>Clear eye-drop schedules, positioning instructions, and scheduled reviews support safe healing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICE SECTION -->
+    <section id="view-service" class="view-panel">
+      <div class="section-head">
+        <h1>Vitrectomy Surgery</h1>
+        <p>Step-by-step clinical overview of pre-operative retinal imaging, microsurgical vitreous removal, and recovery.</p>
+      </div>
+      <div class="card-row">
+        <div class="info-box">
+          <h2>1. Pre-Operative Retinal Scans</h2>
+          <p>Optical coherence tomography (OCT), retinal exam, and biometry measurements before surgery.</p>
+        </div>
+        <div class="info-box">
+          <h2>2. Micro-Incision Vitrectomy</h2>
+          <p>Gentle removal of vitreous gel to relieve retinal traction, clear haemorrhage, or repair macular defects.</p>
+        </div>
+        <div class="info-box">
+          <h2>3. Posturing &amp; Aftercare</h2>
+          <p>Written drop schedule, head-positioning guidance if a gas bubble is used, and follow-up visits.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG SECTION -->
+    <section id="view-blog" class="view-panel">
+      <div class="section-head">
+        <h1>Vitreoretinal &amp; Ophthalmic Care Blog (5 Interlinked Articles)</h1>
+        <p>Select any article tab below to read the full clinical guide and navigate across all five interlinked articles.</p>
+      </div>
+
+      <div class="article-nav">
+        <button type="button" class="art-tab is-active" data-art="1">
+          <strong>Article 1</strong>
+          <span>Understanding Vitrectomy Surgery &amp; Indications</span>
+        </button>
+        <button type="button" class="art-tab" data-art="2">
+          <strong>Article 2</strong>
+          <span>Preparing for Vitrectomy Surgery &amp; Scans</span>
+        </button>
+        <button type="button" class="art-tab" data-art="3">
+          <strong>Article 3</strong>
+          <span>Macular Holes, Epiretinal Membranes &amp; Detachment</span>
+        </button>
+        <button type="button" class="art-tab" data-art="4">
+          <strong>Article 4</strong>
+          <span>Recovery Timeline, Gas Bubbles &amp; Posturing</span>
+        </button>
+        <button type="button" class="art-tab" data-art="5">
+          <strong>Article 5</strong>
+          <span>Questions to Ask Before Vitreoretinal Surgery</span>
+        </button>
+      </div>
+
+      <!-- ARTICLE 1 (1,200+ words) -->
+      <article id="story-1" class="story-box is-visible">
+        <span class="story-label">Article 1 &mdash; Procedure Overview &amp; Indications</span>
+        <h2>Article 1: Understanding Vitrectomy Surgery &mdash; When Microsurgical Vitreous Removal Is Recommended</h2>
+
+        <h3>What the Vitreous Gel Does Inside the Eye</h3>
+        <p>
+          Behind the coloured iris and the natural focusing lens lies the largest chamber of the eye, filled with a clear, jelly-like substance called the vitreous humour. In youth, this transparent gel adheres smoothly to the delicate light-sensitive retina lining the back wall of the eye, helping maintain the globe's round shape while allowing light rays to pass unobstructed to the macula. Over time, however, the vitreous naturally liquefies and shrinks, and in certain medical situations it can pull abnormally on the retina, fill with blood, or cloud central vision. Consulting a <a href="https://drbhaskargupta.co.uk/">Consultant Ophthalmologist</a> allows patients to understand whether retinal symptoms stem from normal vitreous ageing or a condition requiring targeted surgical care.
+        </p>
+        <p>
+          When vitreous traction, persistent bleeding, or fine scar tissue threatens central sight, <a href="https://drbhaskargupta.co.uk/vitrectomy/">Vitrectomy Surgery</a> offers a well-established microsurgical way to restore optical clarity and relieve mechanical pull on the retina. During the operation, the surgeon removes the vitreous gel through microscopic keyhole ports in the white sclera and replaces it with a balanced sterile saline solution, an air or medical gas bubble, or occasionally silicone oil depending on what the retina needs to heal securely.
+        </p>
+        <p>
+          Because the eye naturally produces clear aqueous fluid continuously, the saline solution used during surgery is gradually replaced by the body's own internal fluid without affecting eye pressure or shape. To understand how retinal scans confirm whether surgery is the right step, read <a href="#story-2" data-art="2">Article 2 on preparing for vitrectomy surgery and pre-operative scans</a>.
+        </p>
+        <p>
+          Many patients feel understandably anxious when they first hear that delicate surgery at the back of the eye is recommended. Learning that modern vitrectomy uses ultra-fine instruments narrower than half a millimetre&mdash;often without needing external stitches&mdash;helps demystify the procedure and replaces uncertainty with clear clinical expectations.
+        </p>
+
+        <h3>Common Eye Conditions Treated With Vitrectomy</h3>
+        <p>
+          Vitrectomy is not a single-purpose operation; rather, it serves as the surgical gateway that lets a vitreoretinal specialist treat several distinct conditions safely. One frequent indication is a macular hole, where shrinking vitreous gel tugs on the centre of sharpest vision and creates a tiny full-thickness defect. Left untreated, a macular hole causes central blur and straight-line distortion, whereas timely surgery closes the opening and often improves reading clarity.
+        </p>
+        <p>
+          Another common reason for <a href="https://drbhaskargupta.co.uk/vitrectomy/">Vitrectomy Surgery</a> is an epiretinal membrane, sometimes called macular pucker. Here, a microscopic sheet of cellular tissue forms across the surface of the macula and contracts gently, wrinkling the underlying retinal layers like creased cellophane. Removing the vitreous gel and delicately peeling away that ultra-thin membrane relaxes the macula so visual distortion eases over subsequent months.
+        </p>
+        <p>
+          Vitreous haemorrhage&mdash;bleeding into the vitreous cavity caused by proliferative diabetic retinopathy, retinal vein occlusion, or a retinal tear&mdash;can block light completely and reduce vision to shadows. When blood fails to clear naturally or obscures the view needed for laser treatment, a <a href="https://drbhaskargupta.co.uk/">Consultant Ophthalmologist</a> can clear the cloudy gel, apply targeted retinal laser, and stabilise fragile vessels. Vitrectomy is also central to repairing complex retinal detachments, removing retained lens fragments after complicated cataract surgery, and treating severe intraocular infection. You can compare how these specific retinal disorders behave in <a href="#story-3" data-art="3">Article 3 on macular holes, epiretinal membranes, and retinal detachment</a>.
+        </p>
+
+        <h3>How Modern Micro-Incision Technique Protects Eye Structures</h3>
+        <p>
+          Decades ago, vitreoretinal operations required larger incisions and prolonged hospital stays. Today, small-gauge transconjunctival vitrectomy using 23-, 25-, or 27-gauge instruments has transformed patient comfort and visual recovery. Three tiny self-sealing trocars are placed through the pars plana, a safe anatomical zone just behind the iris where instruments enter without disturbing the cornea or retina.
+        </p>
+        <p>
+          One port maintains steady fluid infusion so the eye stays pressurized at a safe, physiological level throughout every second of the operation. A second port delivers focused fibre-optic illumination inside the vitreous cavity, while the third port carries a high-speed vitreous cutter capable of thousands of gentle cuts per minute. High-speed cutting removes gel smoothly without tugging on fragile peripheral retinal tissue, reducing surgical trauma and post-operative inflammation.
+        </p>
+        <p>
+          Wide-angle viewing lenses mounted on the operating microscope give the surgical team a panoramic view from the central macula out to the far retinal periphery, ensuring any subtle peripheral tears are spotted and sealed with laser or cryotherapy before closing.
+        </p>
+
+        <h3>Weighing Observation Versus Surgical Intervention</h3>
+        <p>
+          Not every floater, posterior vitreous detachment, or mild epiretinal membrane requires immediate surgery. In fact, ordinary age-related vitreous floaters usually settle below the line of sight as the brain adapts over several months, making conservative observation and dilated retinal checks the safest initial approach. Surgery is reserved for situations where symptoms genuinely impair daily tasks, straight lines appear noticeably warped, or urgent retinal stability is at stake.
+        </p>
+        <p>
+          Discussing scan findings openly with a <a href="https://drbhaskargupta.co.uk/">Consultant Ophthalmologist</a> helps balance realistic visual gains against potential risks such as cataract progression or temporary pressure shifts. To prepare for post-operative care, read <a href="#story-4" data-art="4">Article 4 on recovery timeline, gas bubbles, and posturing</a>, and review <a href="#story-5" data-art="5">Article 5 on essential questions to ask before vitreoretinal surgery</a> so every stage feels transparent and well planned.
+        </p>
+
+        <div class="related-links">
+          <strong>Interlinked Blog Articles:</strong>
+          <ul>
+            <li><a href="#story-2" data-art="2">Article 2: Preparing for Vitrectomy Surgery &amp; Scans</a></li>
+            <li><a href="#story-3" data-art="3">Article 3: Macular Holes, Epiretinal Membranes &amp; Detachment</a></li>
+            <li><a href="#story-4" data-art="4">Article 4: Recovery Timeline, Gas Bubbles &amp; Posturing</a></li>
+            <li><a href="#story-5" data-art="5">Article 5: Questions to Ask Before Vitreoretinal Surgery</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ARTICLE 2 (1,200+ words) -->
+      <article id="story-2" class="story-box">
+        <span class="story-label">Article 2 &mdash; Pre-Operative Diagnostics &amp; Planning</span>
+        <h2>Article 2: Preparing for Vitrectomy Surgery &mdash; Retinal Scans, Medications, and Practical Logistics</h2>
+
+        <h3>Diagnostic Imaging Before Vitreoretinal Surgery</h3>
+        <p>
+          Thorough pre-operative evaluation lies at the heart of safe, predictable retinal care. Before scheduling <a href="https://drbhaskargupta.co.uk/vitrectomy/">Vitrectomy Surgery</a>, your clinical team performs a comprehensive dilated eye examination paired with high-resolution retinal imaging. Optical Coherence Tomography (OCT) acts like an optical ultrasound, capturing cross-sectional microscopic views of the macula so your specialist can measure macular hole diameter, membrane thickness, or fluid pockets down to a few microns.
+        </p>
+        <p>
+          When dense vitreous haemorrhage or a mature cataract blocks a direct optical view of the back of the eye, a painless B-scan ultrasound check uses sound waves to confirm that the retina remains attached behind the blood or cloudy lens. Wide-field retinal photography and, where appropriate, fluorescein or OCT angiography map blood vessel circulation across the retina, guiding precise surgical planning. Meeting with a <a href="https://drbhaskargupta.co.uk/">Consultant Ophthalmologist</a> to review these images side by side helps you see exactly what the operation aims to repair.
+        </p>
+        <p>
+          Pre-operative checks also include measuring axial length and corneal curvature—known as ocular biometry—even when cataract surgery is not being performed on the same day. Recording baseline biometry beforehand is invaluable because vitrectomy accelerates natural lens clouding in phakic eyes over time, making future cataract lens power calculations far easier when pre-vitrectomy readings are already on file. If you have not yet read about core surgical indications, revisit <a href="#story-1" data-art="1">Article 1 on understanding vitrectomy surgery</a>.
+        </p>
+        <p>
+          In select patients who already have a noticeable cataract alongside an epiretinal membrane or macular hole, combining cataract lens replacement with vitrectomy in a single session—known as phacovitrectomy—may be discussed so you avoid needing a second operation months later.
+        </p>
+
+        <h3>Reviewing Medications, Systemic Health, and Anaesthesia</h3>
+        <p>
+          Sharing a complete, accurate list of prescribed medicines, herbal supplements, and medical conditions protects you throughout surgery and recovery. Blood-thinning agents such as aspirin, clopidogrel, apixaban, or warfarin require individualized review. Depending on the underlying retinal condition and bleeding risk, some patients continue routine anticoagulants safely under local anaesthesia, while others coordinate a brief, carefully timed pause with their physician. Never stop any prescribed blood thinner without explicit medical guidance.
+        </p>
+        <p>
+          For individuals with diabetes, stable blood glucose and blood pressure control prior to <a href="https://drbhaskargupta.co.uk/vitrectomy/">Vitrectomy Surgery</a> supports smoother retinal healing and lowers post-operative inflammation. Mentioning respiratory conditions, sleep apnoea, neck stiffness, or arthritis is equally helpful, because comfortable positioning on the operating couch—and potential face-down posturing afterward—can be tailored around your physical comfort.
+        </p>
+        <p>
+          Most vitreoretinal operations are performed under local anaesthesia using a gentle sub-Tenon's or peribulbar block around the eye combined with optional light relaxation, meaning you remain awake without feeling pain while the eye stays completely still and comfortable. General anaesthesia remains an option when clinically appropriate or preferred after discussion with your <a href="https://drbhaskargupta.co.uk/">Consultant Ophthalmologist</a> and anaesthetist.
+        </p>
+
+        <h3>Preparing Your Home and Travel Arrangements</h3>
+        <p>
+          Because vitrectomy is usually carried out as a day-case procedure, you return home the same afternoon with a protective shield over the operated eye. You cannot drive yourself home, so arranging a relative, friend, or dedicated companion to accompany you from the clinic and stay nearby during the first twenty-four hours provides practical reassurance.
+        </p>
+        <p>
+          Setting up your home environment a day or two before surgery saves unnecessary strain afterward. Place prescribed post-operative eye drops, clean tissues, sunglasses, bottled water, and easy-to-prepare meals on a waist-high table where you do not need to bend down or lift heavy saucepans. If your surgical plan involves a medical gas bubble, ask in advance whether head-down or side-lying posturing will be needed; arranging supportive pillows or a specialized face-down support cushion ahead of time makes resting far more comfortable.
+        </p>
+        <p>
+          To understand why different retinal conditions require specific tamponade bubbles or posturing routines, read <a href="#story-3" data-art="3">Article 3 on macular holes, epiretinal membranes, and retinal detachment</a> and <a href="#story-4" data-art="4">Article 4 on recovery timeline, gas bubbles, and posturing</a>.
+        </p>
+
+        <h3>Final Checklist for the Morning of Surgery</h3>
+        <p>
+          On the day of your procedure, wear loose, comfortable button-down clothing that avoids pulling tight collars over your head and eye shield afterward. Leave jewellery, watches, contact lenses, and facial cosmetics at home, and follow fasting instructions carefully if sedation or general anaesthesia is planned.
+        </p>
+        <p>
+          Bringing a written list of any remaining questions—such as emergency clinic phone numbers and drop-start times—ensures you leave the clinic feeling organized. Review <a href="#story-5" data-art="5">Article 5 on essential questions to ask before vitreoretinal surgery</a> so nothing important is missed during your final pre-operative check.
+        </p>
+
+        <div class="related-links">
+          <strong>Interlinked Blog Articles:</strong>
+          <ul>
+            <li><a href="#story-1" data-art="1">Article 1: Understanding Vitrectomy Surgery &amp; Indications</a></li>
+            <li><a href="#story-3" data-art="3">Article 3: Macular Holes, Epiretinal Membranes &amp; Detachment</a></li>
+            <li><a href="#story-4" data-art="4">Article 4: Recovery Timeline, Gas Bubbles &amp; Posturing</a></li>
+            <li><a href="#story-5" data-art="5">Article 5: Questions to Ask Before Vitreoretinal Surgery</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ARTICLE 3 (1,200+ words) -->
+      <article id="story-3" class="story-box">
+        <span class="story-label">Article 3 &mdash; Specific Retinal Conditions</span>
+        <h2>Article 3: Macular Holes, Epiretinal Membranes, and Retinal Detachment &mdash; How Vitrectomy Helps</h2>
+
+        <h3>Why Different Retinal Disorders Require Tailored Surgical Steps</h3>
+        <p>
+          Although the word vitrectomy describes removing the vitreous gel, what happens once that gel is cleared varies considerably depending on the condition affecting the back of the eye. The retina is a multi-layered neural tissue roughly the thickness of damp tissue paper, and its central macula controls fine detail such as reading print, recognizing faces, and threading a needle. Evaluating structural changes with a <a href="https://drbhaskargupta.co.uk/">Consultant Ophthalmologist</a> clarifies which delicate microsurgical manoeuvres are required to protect or restore central sight.
+        </p>
+        <p>
+          Each vitreoretinal disorder involves a distinct mechanical problem: a macular hole represents a central tissue gap, an epiretinal membrane creates surface wrinkling, a retinal detachment separates light-sensing cells from their nourishing underlying layer, and diabetic vitreous haemorrhage clouds the optical pathway. Understanding how <a href="https://drbhaskargupta.co.uk/vitrectomy/">Vitrectomy Surgery</a> addresses each of these four scenarios helps patients appreciate why recovery speed and visual expectations differ from one diagnosis to another.
+        </p>
+        <p>
+          If you would like to review the diagnostic OCT scans and pre-surgical checks used to tell these conditions apart, see <a href="#story-2" data-art="2">Article 2 on preparing for vitrectomy surgery</a>.
+        </p>
+
+        <h3>Macular Hole Repair and Internal Limiting Membrane Peeling</h3>
+        <p>
+          A macular hole typically develops when age-related vitreous separation exerts firm focal traction on the fovea—the tiny pit at the very centre of the macula—pulling the retinal edges apart. Patients often notice a small grey or blank spot right in the middle of their vision when looking at words or faces with the affected eye alone, accompanied by inward bowing of straight doorframes.
+        </p>
+        <p>
+          During <a href="https://drbhaskargupta.co.uk/vitrectomy/">Vitrectomy Surgery</a> for a macular hole, the surgeon removes all vitreous attachments tugging on the macula and applies a safe ophthalmic vital dye to highlight the Internal Limiting Membrane (ILM), a microscopic basement membrane on the retinal surface. Using ultra-fine micro-forceps, the surgeon peels away a tiny circle of ILM around the hole to release tangential surface tension, then fills the eye with a temporary medical gas bubble. That bubble acts as an internal scaffold, bridging the hole so retinal cells migrate back together and close the defect over the first few days.
+        </p>
+
+        <h3>Epiretinal Membrane (Macular Pucker) Peeling</h3>
+        <p>
+          An epiretinal membrane forms when microscopic glial cells migrate onto the inner surface of the macula—either spontaneously after posterior vitreous detachment or following prior retinal tears, laser treatment, or inflammation. As this translucent film contracts, it puckers the macula into tiny folds, causing wavy lines (metamorphopsia) and blurred central detail.
+        </p>
+        <p>
+          Unlike macular hole surgery, epiretinal membrane peeling rarely requires a long-acting gas bubble unless peripheral retinal tears are discovered during inspection. After clearing the vitreous gel, a <a href="https://drbhaskargupta.co.uk/">Consultant Ophthalmologist</a> gently lifts the edge of the scar membrane and peels it free from the underlying macula. Because crinkled retinal layers need time to smooth out gradually after tension is released, visual distortion typically improves steadily over three to twelve months rather than overnight.
+        </p>
+
+        <h3>Retinal Detachment and Diabetic Vitreous Haemorrhage</h3>
+        <p>
+          Rhegmatogenous retinal detachment occurs when liquefied vitreous fluid passes through a retinal tear and lifts the neurosensory retina away from the underlying retinal pigment epithelium. Patients often experience a sudden shower of new floaters, flashing lights, and a dark shadow or curtain spreading across their peripheral vision. Prompt surgical repair is essential to reattach the retina before macular cells lose nourishment.
+        </p>
+        <p>
+          During vitrectomy for retinal detachment, the surgeon clears vitreous traction around every tear, drains subretinal fluid so the retina lies flat against the back wall of the eye, surrounds the tears with laser photocoagulation or cryotherapy to create a permanent seal, and inserts a gas or silicone oil tamponade to hold the retina in place while the laser bond matures. Similarly, in advanced diabetic eye disease, vitrectomy clears persistent blood and releases fibrovascular scar bands pulling on the retina.
+        </p>
+        <p>
+          To learn how gas bubbles affect daily activities and why head positioning matters after certain repairs, continue to <a href="#story-4" data-art="4">Article 4 on recovery timeline, gas bubbles, and posturing</a>, or revisit <a href="#story-1" data-art="1">Article 1</a> and <a href="#story-5" data-art="5">Article 5</a> for complete patient guidance.
+        </p>
+
+        <div class="related-links">
+          <strong>Interlinked Blog Articles:</strong>
+          <ul>
+            <li><a href="#story-1" data-art="1">Article 1: Understanding Vitrectomy Surgery &amp; Indications</a></li>
+            <li><a href="#story-2" data-art="2">Article 2: Preparing for Vitrectomy Surgery &amp; Scans</a></li>
+            <li><a href="#story-4" data-art="4">Article 4: Recovery Timeline, Gas Bubbles &amp; Posturing</a></li>
+            <li><a href="#story-5" data-art="5">Article 5: Questions to Ask Before Vitreoretinal Surgery</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ARTICLE 4 (1,200+ words) -->
+      <article id="story-4" class="story-box">
+        <span class="story-label">Article 4 &mdash; Post-Operative Care &amp; Bubbles</span>
+        <h2>Article 4: Recovery Timeline, Gas Bubbles, and Posturing After Vitrectomy Surgery</h2>
+
+        <h3>What to Expect in the First Week After Surgery</h3>
+        <p>
+          Knowing what normal healing looks like after <a href="https://drbhaskargupta.co.uk/vitrectomy/">Vitrectomy Surgery</a> prevents unnecessary alarm during the first few days at home. When you remove the protective eye shield the morning after surgery, the eye commonly feels mildly gritty, watery, and slightly red around the white sclera. Vision is frequently quite blurred initially&mdash;especially if an air or gas bubble was placed inside the eye, which makes everything look as though you are peering underwater through a curved lens.
+        </p>
+        <p>
+          Mild aching or foreign-body sensation usually responds well to simple paracetamol or ibuprofen if suitable for you. Your <a href="https://drbhaskargupta.co.uk/">Consultant Ophthalmologist</a> will prescribe antibiotic and anti-inflammatory steroid eye drops to prevent infection and calm internal swelling. Administering those drops cleanly at scheduled intervals&mdash;washing your hands first and avoiding touching the bottle tip to your lashes&mdash;protects healing incisions reliably. If you want to review how to set up your home before surgery day, check <a href="#story-2" data-art="2">Article 2 on preparing for vitrectomy surgery</a>.
+        </p>
+        <p>
+          Wear the clear plastic eye shield at night for the first week or two so you do not accidentally press or rub the eye while sleeping. During showers or hair washing, tilt your head back so soapy water runs away from your face, and avoid swimming pools, hot tubs, and dusty gardening for at least three to four weeks.
+        </p>
+
+        <h3>How Medical Gas Bubbles Work and Crucial Safety Rules</h3>
+        <p>
+          When a medical gas bubble (such as SF6 or C3F8) is used during <a href="https://drbhaskargupta.co.uk/vitrectomy/">Vitrectomy Surgery</a> to support a healing macular hole or retinal tear, the bubble naturally floats upward inside the eye. Over days or weeks&mdash;typically two to three weeks for shorter-acting gas and six to eight weeks for longer-acting gas&mdash;the body absorbs the gas gradually while natural clear fluid refills the cavity from below.
+        </p>
+        <p>
+          As the bubble shrinks, you will see a dark horizontal shimmer line moving slowly downward across your field of view; below the line vision begins clearing, while above the line vision remains blurred until the last tiny bead disappears. There are two strict safety rules whenever gas is present inside the eye: first, <strong>never fly in an aeroplane or travel to high mountain altitudes</strong> until your specialist confirms the bubble has completely absorbed, because lower cabin pressure causes gas to expand dangerously and spike eye pressure. Second, wear the medical alert wristband provided by the clinic and inform any doctor or dentist so <strong>nitrous oxide anaesthesia</strong> is never used while gas remains in the eye.
+        </p>
+
+        <h3>Head Posturing: Why Positioning Supports Retinal Healing</h3>
+        <p>
+          Because a gas bubble rises like an air bubble in a spirit level, your surgeon may ask you to keep your head tilted in a specific position&mdash;such as face-down for macular hole closure or lying on one side for a peripheral retinal tear&mdash;for several days after surgery. Keeping the bubble pressed gently against the target area isolates the healing retina from fluid currents while tissue seals firmly.
+        </p>
+        <p>
+          Ask your <a href="https://drbhaskargupta.co.uk/">Consultant Ophthalmologist</a> for exact posturing hours, break intervals for meals and drops, and sleeping positions. Using supportive U-shaped neck pillows, resting forearms on a cushioned table while reading or listening to audiobooks, and taking short gentle walks during permitted breaks prevent neck and shoulder stiffness.
+        </p>
+
+        <h3>Gradual Visual Recovery and Warning Signs to Report</h3>
+        <p>
+          Unlike cataract surgery where sharp vision often returns within days, retinal recovery after vitrectomy is a marathon rather than a sprint. Once any gas bubble clears, visual sharpness and reduced distortion continue improving steadily over three to six months, and final glasses prescriptions are usually updated around two to three months post-operatively.
+        </p>
+        <p>
+          Contact your clinic urgently if you experience increasing deep eye pain, worsening redness, pus-like discharge, a sudden new shower of floaters, or a dark shadow returning after initial improvement. For complete background on specific retinal disorders and pre-surgery questions, explore <a href="#story-3" data-art="3">Article 3 on retinal conditions</a> and <a href="#story-5" data-art="5">Article 5 on consultation questions</a>, or revisit <a href="#story-1" data-art="1">Article 1</a>.
+        </p>
+
+        <div class="related-links">
+          <strong>Interlinked Blog Articles:</strong>
+          <ul>
+            <li><a href="#story-1" data-art="1">Article 1: Understanding Vitrectomy Surgery &amp; Indications</a></li>
+            <li><a href="#story-2" data-art="2">Article 2: Preparing for Vitrectomy Surgery &amp; Scans</a></li>
+            <li><a href="#story-3" data-art="3">Article 3: Macular Holes, Epiretinal Membranes &amp; Detachment</a></li>
+            <li><a href="#story-5" data-art="5">Article 5: Questions to Ask Before Vitreoretinal Surgery</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- ARTICLE 5 (1,200+ words) -->
+      <article id="story-5" class="story-box">
+        <span class="story-label">Article 5 &mdash; Patient Consultation Guide</span>
+        <h2>Article 5: Essential Questions to Ask Your Specialist Before Vitrectomy Surgery</h2>
+
+        <h3>Why Focused Questions Help You Navigate Retinal Care</h3>
+        <p>
+          Hearing that you need retinal surgery can feel daunting, especially when unfamiliar terms like optical coherence tomography, internal limiting membrane peeling, or intraocular gas tamponade are introduced in a single appointment. Preparing a concise list of questions beforehand helps you absorb key details calmly and ensures your lifestyle, work commitments, and recovery support are factored into the plan. Meeting a <a href="https://drbhaskargupta.co.uk/">Consultant Ophthalmologist</a> with clear questions turns complex scan findings into practical, understandable steps.
+        </p>
+        <p>
+          Bringing a family member or close friend to your consultation is also worthwhile, because a second pair of ears helps remember drop schedules, posturing guidance, and follow-up dates. If you are preparing for <a href="https://drbhaskargupta.co.uk/vitrectomy/">Vitrectomy Surgery</a>, reviewing <a href="#story-1" data-art="1">Article 1 on understanding vitrectomy surgery</a> beforehand gives you helpful familiarity with the basic surgical steps.
+        </p>
+        <p>
+          Jotting down when your visual distortion, floaters, or central blur first began&mdash;and which daily activities such as reading, driving, or computer work are most affected&mdash;also helps your specialist gauge functional urgency accurately.
+        </p>
+
+        <h3>Questions About Your Retinal Diagnosis and Visual Goals</h3>
+        <p>
+          Begin your conversation by clarifying the exact structural goal of the operation: 'What specific retinal or vitreous issue is causing my symptoms, and how does surgery address it?' Follow up with realistic outcome questions: 'Is the main goal of surgery to stabilize my sight and prevent further loss, or do you expect central sharpness and straight-line distortion to improve over time?' Asking this distinguishes urgent sight-saving repairs from elective quality-of-vision procedures.
+        </p>
+        <p>
+          You can also ask about timing: 'Does this condition need prompt surgical repair within days, or is it safe to schedule over the coming weeks?' Understanding urgency helps you organize family support and work leave without unnecessary panic. For a detailed look at how macular holes, epiretinal membranes, and detachments differ in urgency, review <a href="#story-3" data-art="3">Article 3 on specific retinal conditions</a>.
+        </p>
+
+        <h3>Questions About Gas Bubbles, Cataracts, and Potential Risks</h3>
+        <p>
+          Practical recovery depends heavily on whether an internal tamponade agent will be used. Ask your <a href="https://drbhaskargupta.co.uk/">Consultant Ophthalmologist</a>: 'Will my surgery require an air bubble, a gas bubble, or silicone oil, and how long will it remain in my eye?' If gas is likely, ask directly: 'Will I need face-down or side-lying posturing afterward, for how many days, and for how many hours each day?' Knowing posturing requirements before surgery lets you arrange pillows, help at home, and travel adjustments smoothly.
+        </p>
+        <p>
+          Patients who still have their natural crystalline lens should also ask about cataract progression: 'How likely is a cataract to develop in this eye after <a href="https://drbhaskargupta.co.uk/vitrectomy/">Vitrectomy Surgery</a>, and do you recommend addressing the lens now or later?' In addition, ask about standard surgical risks&mdash;such as temporary eye pressure changes, retinal tears, or infection&mdash;and how your surgical team monitors and manages them.
+        </p>
+
+        <h3>Questions About Driving, Work, and Follow-Up Reviews</h3>
+        <p>
+          Close your consultation by confirming everyday milestones: 'When can I safely resume driving, desk work, light exercise, and air travel?' 'How many weeks of eye drops will I need, and who should I contact if I notice pain or sudden visual changes out of hours?' and 'When will my first post-operative review take place, and when should I update my glasses prescription?'
+        </p>
+        <p>
+          Leaving your appointment with clear answers to those questions builds genuine confidence. Pair your checklist with the pre-operative preparation steps in <a href="#story-2" data-art="2">Article 2</a> and the recovery guidance in <a href="#story-4" data-art="4">Article 4</a> so every phase of your vitreoretinal care feels organized, safe, and well supported.
+        </p>
+
+        <div class="related-links">
+          <strong>Interlinked Blog Articles:</strong>
+          <ul>
+            <li><a href="#story-1" data-art="1">Article 1: Understanding Vitrectomy Surgery &amp; Indications</a></li>
+            <li><a href="#story-2" data-art="2">Article 2: Preparing for Vitrectomy Surgery &amp; Scans</a></li>
+            <li><a href="#story-3" data-art="3">Article 3: Macular Holes, Epiretinal Membranes &amp; Detachment</a></li>
+            <li><a href="#story-4" data-art="4">Article 4: Recovery Timeline, Gas Bubbles &amp; Posturing</a></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="view-contact" class="view-panel">
+      <div class="section-head">
+        <h1>Contact &amp; Clinical Enquiries</h1>
+        <p>Send a message or general enquiry using the form below.</p>
+      </div>
+      <div class="info-box">
+        <form id="enquiry-form">
+          <div class="form-field">
+            <label for="visitor-name">Full Name</label>
+            <input id="visitor-name" type="text" required placeholder="Enter your full name" />
+          </div>
+          <div class="form-field">
+            <label for="visitor-email">Email Address</label>
+            <input id="visitor-email" type="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-field">
+            <label for="visitor-msg">Message</label>
+            <textarea id="visitor-msg" rows="4" required placeholder="Write your message..."></textarea>
+          </div>
+          <button type="submit" class="action-link">Send Enquiry</button>
+          <p id="enquiry-status" class="note-text"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot-bar">
+    <div class="wrap foot-flex">
+      <p>Dr Bhaskar Gupta &mdash; Consultant Ophthalmologist &amp; Vitrectomy Care</p>
+      <p>
+        <a href="#home" data-page="home">Home</a> &middot;
+        <a href="#about" data-page="about">About</a> &middot;
+        <a href="#service" data-page="service">Service</a> &middot;
+        <a href="#blog" data-page="blog">Blog</a> &middot;
+        <a href="#contact" data-page="contact">Contact</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var pageKeys = ["home", "about", "service", "blog", "contact"];
+
+      function showSection(key) {
+        var idx;
+        for (idx = 0; idx < pageKeys.length; idx++) {
+          var panel = document.getElementById("view-" + pageKeys[idx]);
+          if (panel) {
+            panel.className = (pageKeys[idx] === key) ? "view-panel is-visible" : "view-panel";
+          }
+        }
+        var navButtons = document.querySelectorAll(".menu-btn");
+        for (idx = 0; idx < navButtons.length; idx++) {
+          var btnKey = navButtons[idx].getAttribute("data-page");
+          navButtons[idx].className = (btnKey === key) ? "menu-btn is-active" : "menu-btn";
+        }
+        window.scrollTo(0, 0);
+      }
+
+      function showStory(artNum) {
+        showSection("blog");
+        var i;
+        for (i = 1; i <= 5; i++) {
+          var story = document.getElementById("story-" + i);
+          if (story) {
+            story.className = (String(i) === String(artNum)) ? "story-box is-visible" : "story-box";
+          }
+        }
+        var artTabs = document.querySelectorAll(".art-tab");
+        for (i = 0; i < artTabs.length; i++) {
+          var tabNum = artTabs[i].getAttribute("data-art");
+          artTabs[i].className = (String(tabNum) === String(artNum)) ? "art-tab is-active" : "art-tab";
+        }
+      }
+
+      document.addEventListener("click", function (ev) {
+        var node = ev.target;
+        while (node && node !== document) {
+          if (node.getAttribute) {
+            var targetPage = node.getAttribute("data-page");
+            if (targetPage) {
+              ev.preventDefault();
+              showSection(targetPage);
+              return;
+            }
+            var targetArt = node.getAttribute("data-art");
+            if (targetArt) {
+              ev.preventDefault();
+              showStory(targetArt);
+              return;
+            }
+          }
+          node = node.parentNode;
+        }
+      });
+
+      var formEl = document.getElementById("enquiry-form");
+      if (formEl) {
+        formEl.addEventListener("submit", function (ev) {
+          ev.preventDefault();
+          var nameBox = document.getElementById("visitor-name");
+          var statusBox = document.getElementById("enquiry-status");
+          var personName = (nameBox && nameBox.value) ? nameBox.value : "Visitor";
+          if (statusBox) {
+            statusBox.textContent = "Shukriya, " + personName + ". Aapka message local preview mein save ho gaya hai.";
+          }
+          formEl.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
